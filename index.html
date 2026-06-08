@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pwadv - Secure Password Manager</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Background Decor Elements -->
+    <div class="decor-blob blob-1"></div>
+    <div class="decor-blob blob-2"></div>
+    <div class="decor-blob blob-3"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Header / Logo -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                    <h1>Pwadv</h1>
+                    <span class="badge">v2.0 Pro</span>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <span class="stat-num" id="stat-total">0</span>
+                    <span class="stat-label">Stored Keys</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Intro/Info banner -->
+        <div id="info" class="glass-card info-banner">
+            <div class="info-content">
+                <h2>Modern Credentials Hub</h2>
+                <p>
+                    Store and organize your credentials securely in your local browser sandbox. Generate ultra-secure passwords, analyze strength, and copy keys instantly.
+                </p>
+            </div>
+            <div class="info-badge-art">
+                <i class="fa-solid fa-key-skeleton"></i>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid Layout -->
+        <div class="dashboard-grid">
+            
+            <!-- Left Side: Creator / Generator Form -->
+            <aside class="control-panel">
+                <!-- Form Inputs -->
+                <div class="glass-card con">
+                    <h3 class="panel-title"><i class="fa-solid fa-circle-plus"></i> New Credential</h3>
+                    
+                    <div class="input-group">
+                        <label for="websitename" id="web"><i class="fa-solid fa-globe"></i> Website Name</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="websitename" placeholder="e.g. google.com" autocomplete="off" />
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="username" id="user"><i class="fa-solid fa-user"></i> Username / Email</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="username" placeholder="e.g. alex@mail.com" autocomplete="off" />
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password" id="pass"><i class="fa-solid fa-lock"></i> Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" placeholder="Enter password or generate" autocomplete="off" />
+                            <button type="button" class="btn-input-action" id="toggle-form-pass" title="Toggle Visibility">
+                                <i class="fa-solid fa-eye-slash"></i>
+                            </button>
+                        </div>
+                        <!-- Strength Meter -->
+                        <div class="strength-meter-container">
+                            <div class="strength-bar" id="strength-bar-fill"></div>
+                            <span class="strength-text" id="strength-text-display">Too Short</span>
+                        </div>
+                    </div>
+
+                    <button id="create" class="btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i> Set Things
+                    </button>
+                </div>
+
+                <!-- Password Generator Card -->
+                <div class="glass-card generator-panel">
+                    <h3 class="panel-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Pass Generator</h3>
+                    
+                    <div class="gen-output-container">
+                        <input type="text" id="gen-output" readonly placeholder="Click Generate" />
+                        <button type="button" class="btn-copy-gen" id="copy-gen-btn" title="Copy generated password">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+
+                    <div class="range-group">
+                        <div class="range-header">
+                            <span>Length</span>
+                            <span id="len-value">16</span>
+                        </div>
+                        <input type="range" id="gen-length" min="6" max="32" value="16" />
+                    </div>
+
+                    <div class="checkbox-grid">
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="gen-upper" checked />
+                            <span class="custom-checkbox"></span>
+                            Uppercase
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="gen-numbers" checked />
+                            <span class="custom-checkbox"></span>
+                            Numbers
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <input type="checkbox" id="gen-symbols" checked />
+                            <span class="custom-checkbox"></span>
+                            Symbols
+                        </label>
+                    </div>
+
+                    <button type="button" id="btn-generate" class="btn-secondary">
+                        <i class="fa-solid fa-arrows-rotate"></i> Quick Generate
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Right Side: Search and Credential List -->
+            <main class="data-panel">
+                <!-- Search & Filters -->
+                <div class="glass-card search-card">
+                    <div class="search-wrapper">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Search saved websites or usernames..." autocomplete="off" />
+                    </div>
+                </div>
+
+                <!-- Credentials List Table -->
+                <div class="glass-card tab">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Website</th>
+                                    <th>Username</th>
+                                    <th>Password</th>
+                                    <th>Reset</th>
+                                    <th>Change</th>
+                                </tr>
+                            </thead>
+                            <tbody id="credentials-tbody">
+                                <!-- Dynamic rows are injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Empty State -->
+                    <div class="empty-state" id="empty-state-view">
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-vault"></i>
+                        </div>
+                        <h4>No credentials stored</h4>
+                        <p>Fill out the form on the left to secure your first credential!</p>
+                    </div>
+                </div>
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Alert Toast Notification -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="index.js"></script>
+</body>
+</html>
